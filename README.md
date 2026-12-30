@@ -1,7 +1,5 @@
 # Tapelight
 
-[![Build](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
-
 Live market prices, price alerts and a US news countdown in one small Windows window. Free and open source.
 
 **[Download](../../releases/latest)** | **[Join the Discord](https://discord.gg/jRH2HKgdD6)**
