@@ -52,8 +52,6 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 The app appears in `dist`. `test.ps1` and `test-tour.ps1` drive the real app like a user, with separate settings from your own.
 
-GitHub also builds every change automatically. See the [builds](../../actions).
-
 ## Code signing policy
 
 Tapelight is **not signed yet**. We plan to apply to the SignPath Foundation, which signs open-source projects for free. If they accept, signed releases will say: "Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org)".
