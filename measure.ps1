@@ -1,0 +1,5 @@
+# Memory of three copies side by side (own profiles) with the ten starting markets, tutorial done: after 25 seconds and again after 50.
+$exe="$PSScriptRoot\dist\Tapelight.exe"; $m='BTC/USD XBTUSD 1,ETH/USD ETHUSD 2,PAXG/USD PAXGUSD 2,EUR/USD EURUSD 5,GBP/USD GBPUSD 5,AUD/USD AUDUSD 5,USD/CAD USDCAD 5,AUD/CAD - 5,SPYx/USD SPYxUSD 2,NVDAx/USD NVDAxUSD 2' -split ',' | % { $a=$_ -split ' '; '{"symbol":"'+$a[0]+'","rest":"'+$a[1]+'","decimals":'+$a[2]+',"alerts":[]}' }
+$ps=1..3 | % { $d="$env:APPDATA\Tapelight.mem$_"; New-Item -ItemType Directory -Force $d | Out-Null; [IO.File]::WriteAllText("$d\settings.json",'{"markets":['+($m -join ',')+'],"toured":true,"height":640}'); Start-Process $exe -ArgumentList '--profile',"mem$_" -PassThru }
+foreach($t in 25,50){ Start-Sleep 25; $ps | % { $_.Refresh(); "{0}s: private {1:n1} MB, working set {2:n0} MB" -f $t,($_.PrivateMemorySize64/1MB),($_.WorkingSet64/1MB) } }
+$ps | % { $_.Kill(); $_.WaitForExit() }; 1..3 | % { Remove-Item "$env:APPDATA\Tapelight.mem$_" -Recurse -Force }

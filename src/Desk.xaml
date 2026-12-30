@@ -1,0 +1,46 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Ground}">
+  <Border x:Name="StripHost" Height="112" VerticalAlignment="Top"/>
+  <Border x:Name="StripMark" Height="8" VerticalAlignment="Top" IsHitTestVisible="False"/>
+  <DockPanel x:Name="Desk">
+    <Border x:Name="TitleBar" DockPanel.Dock="Top" Height="44" Background="Transparent" Padding="20,6,10,0"><DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="SettingsBtn" Style="{DynamicResource IconBtn}" Content="&#xE713;" ToolTip="Settings" AutomationProperties.Name="Settings"/>
+        <Button x:Name="CompactBtn" Style="{DynamicResource IconBtn}"/>
+        <Button x:Name="MinBtn" Style="{DynamicResource IconBtn}" Content="&#xE921;" ToolTip="Minimise" AutomationProperties.Name="Minimise"/>
+        <Button x:Name="CloseBtn" Style="{DynamicResource IconBtn}" Content="&#xE8BB;" ToolTip="Close" AutomationProperties.Name="Close"/>
+      </StackPanel>
+      <TextBlock Text="Tapelight" FontFamily="Bahnschrift, Segoe UI" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    </DockPanel></Border>
+    <UniformGrid x:Name="Mini" DockPanel.Dock="Top" Rows="1" Height="40" Visibility="Collapsed"/>
+    <DockPanel x:Name="Full">
+      <DockPanel DockPanel.Dock="Bottom" Height="44" Margin="12,0,20,0" LastChildFill="True">
+        <Button x:Name="AddBtn" Style="{DynamicResource Quiet}" Content="Add market" VerticalAlignment="Center"/>
+        <TextBlock x:Name="Status" Foreground="{DynamicResource Muted}" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <StackPanel x:Name="SearchPanel" DockPanel.Dock="Bottom" Margin="16,8,16,0" Visibility="Collapsed">
+        <TextBox x:Name="Search" Style="{DynamicResource Field}" Tag="Search by name or code" AutomationProperties.Name="Search markets"/>
+        <TextBlock x:Name="SearchNote" Foreground="{DynamicResource Muted}" Margin="10,10" TextWrapping="Wrap"/>
+        <ListBox x:Name="Results" MaxHeight="168" Margin="0,6,0,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Matching markets"/>
+      </StackPanel>
+      <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False"><StackPanel>
+        <StackPanel x:Name="SettingsPanel" Margin="20,8,20,14" Visibility="Collapsed">
+          <TextBlock Text="Open markets in" Margin="0,2,0,0"/><Border x:Name="PlatformHost" Margin="0,-2,0,10"/>
+          <CheckBox x:Name="TopBox" Content="Keep on top of other windows"/><CheckBox x:Name="SoundBox" Content="Play a sound when an alert fires"/>
+          <CheckBox x:Name="NewsBox" Content="Warn me 10 minutes before big news"/><CheckBox x:Name="StartBox" Content="Start with Windows"/>
+          <TextBlock Foreground="{DynamicResource Muted}" FontSize="11.5" TextWrapping="Wrap" Margin="0,8,0,0">Prices always come from Kraken, whichever platform you open markets in, and may differ from your broker. The US calendar comes from the Labor Department, Federal Reserve, Bureau of Economic Analysis and Census Bureau. Jobs and inflation dates are built in through December 2027 and can change. Information only, not financial advice.</TextBlock>
+          <WrapPanel Margin="-8,8,0,0"><Button x:Name="TourBtn" Style="{DynamicResource Quiet}" Content="Show the tutorial"/><Button x:Name="TermsBtn" Style="{DynamicResource Quiet}" Content="Terms"/><Button x:Name="PrivacyBtn" Style="{DynamicResource Quiet}" Content="Privacy"/><Button x:Name="DeleteBtn" Style="{DynamicResource Quiet}" Content="Delete my data"/></WrapPanel>
+        </StackPanel>
+        <Button x:Name="NextBtn" Style="{DynamicResource Base}" HorizontalContentAlignment="Stretch" Margin="12,4,12,0" Padding="8,6" ToolTip="Show upcoming US releases"><Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock x:Name="NextTitle" FontSize="14.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="NextMeta" FontSize="11.5" Foreground="{DynamicResource Muted}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/></StackPanel>
+          <TextBlock x:Name="NextWhen" Grid.Column="1" FontFamily="Bahnschrift, Segoe UI" FontSize="17" Margin="12,0,0,0" VerticalAlignment="Top"/>
+        </Grid></Button>
+        <StackPanel x:Name="NewsList" Margin="20,6,20,6" Visibility="Collapsed"/>
+        <Border x:Name="RailHost" Height="76" Margin="20,10,20,10"/>
+        <TextBlock x:Name="Empty" Margin="20,14" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Visibility="Collapsed">Your desk is empty. Choose "Add market" below to follow a price.</TextBlock>
+        <StackPanel x:Name="List"/>
+      </StackPanel></ScrollViewer>
+    </DockPanel>
+  </DockPanel>
+  <Grid x:Name="Cover" Visibility="Collapsed"/>
+</Grid>
