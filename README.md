@@ -4,6 +4,8 @@
 
 Live market prices, price alerts and a US news countdown in one small Windows window. Free and open source.
 
+**[Download](../../releases/latest)** | **[Join the Discord](https://discord.gg/jRH2HKgdD6)**
+
 ![Tapelight showing ten markets, trading hours and the next US release](docs/desk.png)
 
 ## Install
@@ -66,6 +68,8 @@ Tapelight is **not signed yet**. We plan to apply to the SignPath Foundation, wh
 ## Help out
 
 Bug reports and ideas are welcome in [Issues](../../issues). Say which version of Windows you use and what you expected to happen.
+
+You can also [join the Discord](https://discord.gg/jRH2HKgdD6) to get help, suggest features or show what you are building.
 
 Contact: khangaijagaa@gmail.com
 
