@@ -1,5 +1,7 @@
 # Tapelight
 
+[![Build](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
+
 Live market prices, price alerts and a US news countdown in one small Windows window. Free and open source.
 
 ![Tapelight showing ten markets, trading hours and the next US release](docs/desk.png)
@@ -49,6 +51,17 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
 The app appears in `dist`. `test.ps1` and `test-tour.ps1` drive the real app like a user, with separate settings from your own.
+
+GitHub also builds every change automatically. See the [builds](../../actions).
+
+## Code signing policy
+
+Tapelight is **not signed yet**. We plan to apply to the SignPath Foundation, which signs open-source projects for free. If they accept, signed releases will say: "Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org)".
+
+- Only files built by GitHub from this repository will be signed.
+- Committer and reviewer: [khangai1221](https://github.com/khangai1221), who reviews every outside change.
+- Approver: [khangai1221](https://github.com/khangai1221), who approves each release by hand.
+- Privacy: read the [privacy notice](legal/privacy.md). Tapelight asks [Kraken](https://www.kraken.com/legal/privacy), the [Federal Reserve](https://www.federalreserve.gov/privacy.htm), the [Bureau of Economic Analysis](https://www.bea.gov/privacy) and the [Census Bureau](https://www.census.gov/about/policies/privacy.html) for public data. Their own policies apply.
 
 ## Help out
 
